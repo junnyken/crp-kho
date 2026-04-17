@@ -66,9 +66,24 @@ export async function getProducts(filters = {}) {
     .from('products')
     .select('*, categories(id, name, icon)', { count: 'exact' });
 
-  // Filters
+  // Filters — Tìm kiếm gần đúng (fuzzy search)
   if (search) {
-    query = query.or(`name.ilike.%${search}%,sku.ilike.%${search}%`);
+    const searchTokens = search.trim().split(/\s+/).filter(Boolean);
+    if (searchTokens.length === 1) {
+      // Một từ: tìm trong tên, SKU, barcode, brand
+      const t = searchTokens[0].replace(/[,%"']/g, '');
+      if (t) {
+        query = query.or(`name.ilike.%${t}%,sku.ilike.%${t}%,barcode.ilike.%${t}%,brand.ilike.%${t}%`);
+      }
+    } else {
+      // Nhiều từ: MỖI từ phải xuất hiện trong tên sản phẩm (AND)
+      for (const token of searchTokens) {
+        const clean = token.replace(/[,%"']/g, '');
+        if (clean) {
+          query = query.ilike('name', `%${clean}%`);
+        }
+      }
+    }
   }
   if (category_id)      query = query.eq('category_id', category_id);
   if (min_price != null) query = query.gte('sale_price', min_price);

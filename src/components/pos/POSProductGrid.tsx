@@ -20,11 +20,22 @@ export default function POSProductGrid({ products, onAdd, searchTerm, setSearchT
     }
   };
 
-  const filtered = products.filter(p => 
-    p.name.toLowerCase().includes(searchTerm.toLowerCase()) || 
-    p.sku?.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    p.barcode?.includes(searchTerm)
-  );
+  const searchTokens = searchTerm.trim().toLowerCase().split(/\s+/).filter(Boolean);
+
+  const filtered = products.filter(p => {
+    if (searchTokens.length === 0) return true;
+    
+    // Ưu tiên khớp chính xác barcode
+    if (p.barcode?.includes(searchTerm)) return true;
+
+    const nameLower = p.name.toLowerCase();
+    const skuLower = p.sku?.toLowerCase() || '';
+
+    // Bắt buộc TẤT CẢ các từ khóa phải xuất hiện trong tên hoặc sku
+    return searchTokens.every(token => 
+      nameLower.includes(token) || skuLower.includes(token)
+    );
+  });
 
   const getStockColor = (stock: number) => {
     if (stock <= 0) return 'bg-red-100 text-red-600';
