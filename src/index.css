@@ -1,0 +1,262 @@
+@import "tailwindcss";
+
+/* ══════════════════════════════════════════════════════════════
+   🍊 TapHoa Pro — "Fresh Market" Light Theme
+   Concept: Tươi sáng, thân thiện, chuyên nghiệp cho cửa hàng tạp hoá
+   Palette: Xanh lá (sidebar) + Cam tươi (accent) + Trắng kem (nền)
+   Font: LỚN & RÕ RÀNG — dành cho người lớn tuổi dễ đọc
+   ══════════════════════════════════════════════════════════════ */
+
+@theme {
+  /* ── Primary (Cam tươi 🍊) ── */
+  --color-primary: #F97316;
+  --color-primary-dark: #EA580C;
+  --color-primary-glow: #FB923C;
+  --color-primary-light: #FFF7ED;
+
+  /* ── Backgrounds ── */
+  --color-bg-app: #F5F6FA;
+  --color-bg-sidebar: #166534;
+  --color-bg-sidebar-dark: #14532D;
+  --color-bg-card: #FFFFFF;
+  --color-bg-card-hover: #FAFBFC;
+
+  /* ── Borders ── */
+  --color-border-muted: #E5E7EB;
+  --color-border-light: #F3F4F6;
+
+  /* ── Text ── */
+  --color-text-main: #1F2937;
+  --color-text-muted: #6B7280;
+  --color-text-light: #9CA3AF;
+
+  /* ── Status Colors ── */
+  --color-danger: #EF4444;
+  --color-danger-light: #FEF2F2;
+  --color-success: #22C55E;
+  --color-success-light: #F0FDF4;
+  --color-warning: #EAB308;
+  --color-warning-light: #FEFCE8;
+  --color-info: #3B82F6;
+  --color-info-light: #EFF6FF;
+
+  /* ── Rank ── */
+  --color-rank-gold: #F59E0B;
+  --color-rank-silver: #94A3B8;
+  --color-rank-bronze: #CD7F32;
+  --color-rank-diamond: #67E8F9;
+
+  /* ── Typography ── */
+  --font-family-sans: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* ── Base — FONT LỚN cho dễ đọc ── */
+* { box-sizing: border-box; }
+
+html {
+  font-size: 16px; /* Desktop base */
+}
+
+body {
+  font-family: var(--font-family-sans);
+  background-color: var(--color-bg-app);
+  color: var(--color-text-main);
+  margin: 0;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Scrollbar (light) ── */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #D1D5DB; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #9CA3AF; }
+
+/* ── Animations ── */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-10px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+@keyframes glow {
+  0%, 100% { box-shadow: 0 0 6px #F9731640; }
+  50%      { box-shadow: 0 0 16px #F9731660; }
+}
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in      { animation: fadeIn 0.35s ease-out both; }
+.animate-fade-in-up   { animation: fadeInUp 0.3s ease-out both; }
+.animate-slide-in     { animation: slideInLeft 0.3s ease-out both; }
+.animate-scale-in     { animation: scaleIn 0.2s ease-out both; }
+.animate-glow         { animation: glow 2s ease-in-out infinite; }
+
+.skeleton {
+  background: linear-gradient(90deg, #E5E7EB 25%, #F3F4F6 50%, #E5E7EB 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+  border-radius: 8px;
+}
+
+/* Stagger */
+.stagger > *:nth-child(1)  { animation-delay: 0ms; }
+.stagger > *:nth-child(2)  { animation-delay: 50ms; }
+.stagger > *:nth-child(3)  { animation-delay: 100ms; }
+.stagger > *:nth-child(4)  { animation-delay: 150ms; }
+.stagger > *:nth-child(5)  { animation-delay: 200ms; }
+.stagger > *:nth-child(6)  { animation-delay: 250ms; }
+.stagger > *:nth-child(7)  { animation-delay: 300ms; }
+.stagger > *:nth-child(8)  { animation-delay: 350ms; }
+
+/* ── Card ── */
+.card {
+  background-color: var(--color-bg-card);
+  border: 1px solid var(--color-border-muted);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04), 0 1px 2px rgba(0,0,0,0.03);
+  transition: box-shadow 0.2s, border-color 0.2s;
+}
+.card:hover {
+  box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+}
+
+/* ── Form inputs (light) ── */
+input, select, textarea {
+  color-scheme: light;
+}
+
+/* ── Primary Button ── */
+.btn-primary {
+  background: linear-gradient(135deg, #F97316, #EA580C);
+  color: #FFF;
+  font-weight: 700;
+  font-size: 1rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 2px 8px rgba(249,115,22,0.3);
+}
+.btn-primary:hover {
+  background: linear-gradient(135deg, #EA580C, #C2410C);
+  box-shadow: 0 4px 14px rgba(249,115,22,0.4);
+  transform: translateY(-1px);
+}
+.btn-primary:active {
+  transform: translateY(0);
+}
+.btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ── Bell shake animation ── */
+@keyframes bell-shake {
+  0%, 100% { transform: rotate(0deg); }
+  10%, 30%, 50% { transform: rotate(-12deg); }
+  20%, 40% { transform: rotate(12deg); }
+  60% { transform: rotate(0deg); }
+}
+
+@keyframes bounce-in {
+  0% { transform: scale(0); }
+  50% { transform: scale(1.3); }
+  100% { transform: scale(1); }
+}
+
+/* ══════════════════════════════════════════════════════
+   📱 TABLET (768px – 1023px) — Tối ưu cho máy tính bảng
+   ══════════════════════════════════════════════════════ */
+@media (min-width: 768px) and (max-width: 1023px) {
+  html {
+    font-size: 17px;
+  }
+  
+  .card {
+    padding: 16px;
+    border-radius: 14px;
+  }
+}
+
+/* ══════════════════════════════════════════════════════
+   📱 MOBILE (< 768px) — Tối ưu cho điện thoại
+   ══════════════════════════════════════════════════════ */
+
+/* Safe area for bottom nav (notch devices) */
+.safe-area-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@media (max-width: 1023px) {
+  /* ── Touch targets — min 48px (lớn hơn cho dễ bấm) ── */
+  button, a[href], [role="button"] {
+    min-height: 44px;
+  }
+  
+  /* ── Inputs — 52px + 18px font (lớn, dễ đọc, chống iOS zoom) ── */
+  input, select, textarea {
+    min-height: 50px;
+    font-size: 18px !important;
+    padding: 12px 16px !important;
+    border-radius: 12px;
+  }
+  
+  /* ── Responsive card padding ── */
+  .card {
+    padding: 14px;
+  }
+  
+  /* ── Table text lớn hơn ── */
+  table {
+    font-size: 14px;
+  }
+  
+  /* ── Prevent text overflow ── */
+  .truncate-mobile {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 180px;
+  }
+}
+
+@media (max-width: 480px) {
+  html {
+    font-size: 16px;
+  }
+  
+  .card {
+    padding: 12px;
+    border-radius: 12px;
+  }
+  
+  /* Nút bấm lớn hơn trên mobile nhỏ */
+  .btn-primary {
+    font-size: 1rem;
+    padding: 0.85rem 1.25rem;
+    min-height: 52px;
+  }
+}
+
+/* Slide-up animation for drawer */
+@keyframes slideUp {
+  from { transform: translateY(100%); }
+  to   { transform: translateY(0); }
+}
+.animate-slide-up { animation: slideUp 0.3s ease-out both; }
